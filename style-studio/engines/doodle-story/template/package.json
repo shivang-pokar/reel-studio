@@ -1,0 +1,13 @@
+{
+  "name": "doodle-studio",
+  "private": true,
+  "scripts": {"studio": "remotion studio src/index.ts"},
+  "dependencies": {
+    "@remotion/cli": "4.0.547",
+    "@remotion/google-fonts": "4.0.547",
+    "@remotion/paths": "4.0.547",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.547"
+  }
+}

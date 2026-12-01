@@ -1,0 +1,13 @@
+{
+  "series": "History Doodles", "part": 1, "title": "The Horned Helmet Lie",
+  "accent": "#ffd23f", "handle": "",
+  "narrator": {"voice": "Rishi", "rate": 172},
+  "scenes": [
+    {"id": "S01", "say": ["Everything you know about Vikings is *wrong.*"], "min": 4.6},
+    {"id": "S02", "say": ["Picture a Viking.", "Big beard. Horns on the helmet. *Right?*"], "sfx": [{"name": "pop.wav", "at": 0.3}]},
+    {"id": "S03", "min": 6.2, "say": ["Archaeologists found only *one* complete Viking helmet."], "sfx": [{"name": "ding.wav", "at": 2.2, "vol": 0.3}]},
+    {"id": "S04", "say": ["And it had *no horns.*", "In battle, horns just get you grabbed."], "sfx": [{"name": "thump.wav", "at": 1.0}]},
+    {"id": "S05", "say": ["So who gave the Vikings horns?"], "sfx": [{"name": "riser.wav", "at": 0.2, "vol": 0.3}], "tail": 0.8}
+  ],
+  "end": {"vote": {"q": "Who gave Vikings horns?", "a": "An opera costume", "b": "Medieval monks"}}
+}

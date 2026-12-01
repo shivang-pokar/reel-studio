@@ -1,0 +1,18 @@
+{
+  "series": "History Doodles", "part": 1, "title": "The Horned Helmet Lie",
+  "accent": "#ffd23f", "handle": "",
+  "narrator": {"voice": "Rishi", "rate": 172},
+  "scenes": [
+    {"id": "S01", "say": ["Everything you know about Vikings is *wrong.*"], "min": 4.6},
+    {"id": "S02", "say": ["Picture a Viking.", "Big beard. Horns on the helmet. *Right?*"], "sfx": [{"name": "pop.wav", "at": 0.3}], "min": 5},
+    {"id": "S03", "say": ["Archaeologists found only *one* complete Viking helmet."], "sfx": [{"name": "ding.wav", "at": 3.9, "vol": 0.3}], "min": 6.2},
+    {"id": "S04", "say": ["And it had *no horns.*", "In battle, horns just get you grabbed."], "sfx": [{"name": "thump.wav", "at": 1.0}]},
+    {"id": "S05", "say": ["So who gave the Vikings horns?"], "sfx": [{"name": "riser.wav", "at": 0.2, "vol": 0.3}], "min": 3.2},
+    {"id": "S06", "say": ["The answer starts in Germany, *1876.*"], "sfx": [{"name": "sting.wav", "at": 1.4, "vol": 0.25}], "min": 3.8},
+    {"id": "S07", "say": ["Composer Richard *Wagner* staged an epic Norse opera."], "min": 5.2},
+    {"id": "S08", "say": ["His costume designer gave the singers *horned helmets.*", "Pure drama. *Zero history.*"], "min": 7},
+    {"id": "S09", "say": ["Audiences loved it. Painters copied it.", "And the myth *stuck.*"], "min": 6.2},
+    {"id": "S10", "say": ["Real Vikings? Simple iron helmets. *No horns.*"], "sfx": [{"name": "tada.wav", "at": 2.6, "vol": 0.3}], "min": 4.8, "tail": 0.8}
+  ],
+  "end": {"final": true, "next": "Follow for more history doodles"}
+}

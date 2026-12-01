@@ -1,0 +1,1 @@
+setup.sh is from Lemo-Opuscar (github.com/lemomo-ai/lemo-opuscar), MIT License, (c) 2026 SecondFirst Pty Ltd t/a LemoLab. The library it downloads keeps its own licences (guides CC BY-NC 4.0, code MIT).

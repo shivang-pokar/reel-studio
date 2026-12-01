@@ -31,6 +31,33 @@ Update later with `git -C ~/.claude/skills/reel-studio pull`.
 
 ---
 
+## Style Studio (bonus skill): any idea, 101 video styles
+
+`style-studio/` is a second skill in this repo. One line in, a finished vertical (9:16) reel out, in the style you pick:
+
+```
+/style-studio crayon a moon who learns to code
+/style-studio cartoon a robot who fears rain        # voiced cartoon episode (our engine)
+/style-studio doodle why Vikings never wore horned helmets   # paper-doodle story (our engine)
+/style-studio watercolor | neon | pixel | ukiyoe | chalkboard | teardown … <idea>
+/style-studio list                                   # all 101 styles
+/style-studio                                        # style menu
+```
+
+- **2 engines of ours** (in `style-studio/engines/`): Cartoon Series and Doodle Story.
+- **99 styles from [Lemo-Opuscar](https://github.com/lemomo-ai/lemo-opuscar)** by Lemomo / LemoLab: crayon picture book, watercolor, neon, pixel RPG, ukiyo-e, blueprint, 80s anime and more (`style-studio/styles.md`). The library downloads itself on first use; nothing of theirs is bundled.
+- Every film is 1080×1920, 30–55 s, with narration, captions and music.
+
+Install it next to Reel Studio:
+
+```bash
+cp -R ~/.claude/skills/reel-studio/style-studio ~/.claude/skills/style-studio
+```
+
+Needs Node 20+, ffmpeg 7+, Python 3.11+. Lemo style guides are CC BY-NC 4.0: fine for your own channel, client work needs LemoLab's licence. Credit "Style: Lemo-Opuscar" on those films.
+
+---
+
 ## What you say
 
 | You say | What happens |
@@ -118,7 +145,8 @@ reel-studio/
 │   └── carousel.md · story.md · profile.md · plan.md · comment.md
 │       reply.md · dm.md · repurpose.md · humanizer.md
 ├── starter/                 Remotion project: collage look, canvas look, avatar, example reel
-└── templates/               channel.json, voice.md, learnings.md, script, post, research
+├── templates/               channel.json, voice.md, learnings.md, script, post, research
+└── style-studio/            bonus skill: /style-studio <style> <idea>, 101 video styles
 ```
 
 Your project after setup:

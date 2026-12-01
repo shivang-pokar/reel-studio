@@ -1,0 +1,175 @@
+{
+ "series": "Bunty & Bot",
+ "part": 1,
+ "title": "The Too-Good Intern",
+ "accent": "#ffd25e",
+ "handle": "",
+ "cast": {
+  "bunty": {
+   "name": "Bunty",
+   "voice": "Rishi",
+   "pitch": 1.12,
+   "rate": 195,
+   "look": {
+    "outfit": "#4fb0ff",
+    "pants": "#2f3550",
+    "hair": "side",
+    "hairColor": "#22160f",
+    "glasses": "square",
+    "tie": "#ff5a5f",
+    "skin": "#c98a5e"
+   }
+  },
+  "bot": {
+   "name": "ChotuGPT",
+   "voice": "Fred",
+   "pitch": 1.2,
+   "rate": 200,
+   "look": {
+    "build": "robot",
+    "outfit": "#c8cfdd",
+    "hat": "antenna",
+    "pants": "#7c86a0"
+   }
+  },
+  "boss": {
+   "name": "Boss",
+   "voice": "Rishi",
+   "pitch": 0.82,
+   "rate": 170,
+   "look": {
+    "build": "chubby",
+    "outfit": "#5b4a8f",
+    "pants": "#2a2440",
+    "hair": "short",
+    "hairColor": "#9a9aa8",
+    "facial": "mustache",
+    "tie": "#ffd25e",
+    "skin": "#b97a52"
+   }
+  }
+ },
+ "scenes": [
+  {
+   "id": "S01",
+   "lines": [
+    {
+     "who": "bunty",
+     "text": "My AI assistant just did my whole job."
+    }
+   ],
+   "sfx": [
+    {
+     "name": "whoosh.wav",
+     "at": 0.1
+    },
+    {
+     "name": "pop.wav",
+     "at": 2.1
+    }
+   ],
+   "min": 3.6
+  },
+  {
+   "id": "S02",
+   "lines": [
+    {
+     "who": "bot",
+     "text": "Report done. Emails sent. Also, I filed your taxes."
+    },
+    {
+     "who": "bunty",
+     "text": "I never asked for taxes!"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "typing.wav",
+     "at": 0.1
+    },
+    {
+     "name": "ding.wav",
+     "at": 1.6
+    }
+   ]
+  },
+  {
+   "id": "S03",
+   "lines": [
+    {
+     "who": "boss",
+     "text": "Bunty! Who wrote this brilliant report?"
+    },
+    {
+     "who": "bunty",
+     "text": "Me, sir. Mostly me."
+    }
+   ],
+   "sfx": [
+    {
+     "name": "thump.wav",
+     "at": 0.2
+    }
+   ]
+  },
+  {
+   "id": "S04",
+   "lines": [
+    {
+     "who": "bot",
+     "text": "Technically, it was one hundred percent me."
+    }
+   ],
+   "sfx": [
+    {
+     "name": "riser.wav",
+     "at": 0.0
+    },
+    {
+     "name": "boing.wav",
+     "at": 1.2
+    }
+   ]
+  },
+  {
+   "id": "S05",
+   "lines": [
+    {
+     "who": "boss",
+     "text": "A worker who is free, and never takes chai breaks?"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "notify.wav",
+     "at": 0.3
+    }
+   ]
+  },
+  {
+   "id": "S06",
+   "lines": [
+    {
+     "who": "bunty",
+     "text": "Wait. You are replacing me with my own AI?"
+    },
+    {
+     "who": "bot",
+     "text": "Don't worry. I will visit you."
+    }
+   ],
+   "sfx": [
+    {
+     "name": "sad.wav",
+     "at": 0.2
+    }
+   ],
+   "tail": 0.8
+  }
+ ],
+ "vote": {
+  "q": "What should Bunty do?",
+  "a": "Unplug ChotuGPT",
+  "b": "Teach the bot to be lazy"
+ }
+}
