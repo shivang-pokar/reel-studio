@@ -1,6 +1,6 @@
 ---
 name: reel-studio
-description: End-to-end Instagram studio for a faceless "avatar + facts" channel. Sets up the project, finds outlier reels in the niche, picks and researches topics, writes 3 scored hooks and the script, makes the AI voice (OpenAI gpt-audio), word-timed captions and a talking avatar, animates scenes in Remotion, runs design QA, writes and lints the caption and hashtags, checks Instagram analytics and audits what worked. Also carousels, stories, profile score, weekly plan, comments, replies, DMs, repurposing and a humanizer. Never posts. Use for "set up reel studio", "new reel about X", "build reel N", "reel status", "check analytics" / "day 3 check", "find viral reels", "audit my content", "write the caption", "carousel", "stories", "fix my bio", "plan my week", "reply to these comments", "DM this person", "repurpose this", "humanize this".
+description: End-to-end Instagram studio for a faceless avatar channel (lane "creations": things made with Claude, shown big, prompt in DM; or lane "tools": avatar + facts). Sets up the project, finds outlier reels in the niche, picks and researches topics, writes 3 scored hooks and the script, makes the AI voice (OpenAI gpt-audio), word-timed captions and a talking avatar, animates scenes in Remotion, runs design QA, writes and lints the caption and hashtags, checks Instagram analytics and audits what worked. Also carousels, stories, profile score, weekly plan, comments, replies, DMs, repurposing and a humanizer. Never posts. Use for "set up reel studio", "new reel about X", "build reel N", "reel status", "check analytics" / "day 3 check", "find viral reels", "audit my content", "write the caption", "carousel", "stories", "fix my bio", "plan my week", "reply to these comments", "DM this person", "repurpose this", "humanize this".
 ---
 
 # Reel studio
@@ -62,8 +62,11 @@ Status flow in the registry: `research → script → approved → voiced → pr
 5. **Avatar:** a half-body PNG with a transparent background → `public/avatar.png`. Open it, set `avatar.width/height` in pixels, find the mouth centre and width, and pick skin, lip and inside colours. Render one still with the avatar and check that the mouth overlay sits on the mouth; adjust until it does.
 6. Logos the reels will need → `public/logos/` (ask the user; don't download brand assets without asking).
 
+## Lane
+`channel.json` → `lane` decides the playbook. **`creations`** (current, since 2026-11-13): read `references/creations.md` first. It replaces the topic gate, story shape, hook rubric and look below. **`tools`** (the old startup-tools lane): §1–§2 as written.
+
 ## §1 · Idea
-- Read `docs/reel-learnings/learnings.md` first: the topic test and the experiments.
+- Read `docs/reel-learnings/learnings.md` first: the topic test and the experiments. Lane `creations`: use the topic gate in `references/creations.md` §1 (subject pull, proof < 72 h, wow at frame 0, reward, can we make it).
 - **Topic gate (mandatory):** find outside proof before offering anything. Pick 5–8 peer accounts in the channel's niche, list their recent reels with views, and flag outliers (≥ 2× that account's median): follow `references/viral.md` and rank them with `tools/swipe.py`. Score each candidate 0–2 on day-1 need, outside proof, audience match, our angle and our own data; show the top 3 (≥ 8/10, no 0) with the evidence next to each score. The user picks.
 - Comments on the channel's own reels are a tiebreaker (+1 at most), never the reason. Two comments asking for "how I make reels" produced a 61% skip reel.
 - Once picked: `node <skill>/scripts/new-reel.mjs <slug> "<working title>" <pre-launch|launch|post-launch>`. This creates every folder and the registry entry.
@@ -77,7 +80,7 @@ Run `node <skill>/scripts/check-script.mjs <N>` and fix FAILs, then `python3 <sk
 ## §3 · Voice, captions, scenes → 🛑 preview gate
 1. `node <skill>/scripts/voice.mjs <N>`: 3 takes, each transcribed and scored; the best take (≥ 0.85 with the ending present) → `public/reel<N>/voice.wav`. Re-run if none passes. Look at the transcripts for garbled brand names or numbers and tell the user which take you picked.
 2. `node <skill>/scripts/captions.mjs <N>`, then `python3 <skill>/scripts/loudness.py <N>`. `status=voiced`.
-3. Build `src/reels/Reel<N>.tsx` in the look set in `channel.json` → `look` (`canvas` or `collage`) per `references/design.md` (copy `ReelExample.tsx`, which is written for `templates/example-script.json`; place beats with `idx("word")`; register it in `src/reels/index.ts`).
+3. Build `src/reels/Reel<N>.tsx` in the look set in `channel.json` → `look` (`stage` for lane creations: `src/Stage.tsx`, reference `src/Stage15.tsx`; or `canvas` / `collage`) per `references/design.md` (copy `ReelExample.tsx`, which is written for `templates/example-script.json`; place beats with `idx("word")`; register it in `src/reels/index.ts`).
 4. Render one still per scene, then do design QA and fix. Tile the stills into `reel<N>-preview.png` and send it to the user. `status=preview`.
 **🛑 Wait for approval** (and for any missing logos).
 

@@ -40,7 +40,16 @@ else viewer ? ok("hook speaks to the viewer") : warn("hook doesn't address the v
 
 const sentences = s.caption.split(/(?<=[.?!])\s+/);
 const tail = sentences.slice(-3).join(" ");
-/\?/.test(tail) || /comment/i.test(tail) ? ok("ends with a comment question") : warn("no comment question in the last lines (e.g. 'Tum kaunsa use karte ho? Comment karo.')");
+if (ch.lane === "creations") {
+  // Creations lane (2026-11-13 reset): peer hits get ~1% of viewers commenting a keyword; Reel 15 got 0.
+  // The reel must end on "Comment <KEYWORD>" with a reward, and name a subject people already care about.
+  const kw = s.keyword ?? (tail.match(/comment\s+(?:karo\s+)?"?([A-Za-z]+)/i) ?? [])[1];
+  kw && /comment/i.test(tail) ? ok(`ends on the comment keyword ("${kw}")`) : fail('no comment keyword at the end. End with: Comment "<KEYWORD>", prompt DM mein bhej dunga. (set "keyword" in script.json)');
+  s.subject ? ok(`subject: ${s.subject}`) : fail('no "subject" in script.json. Name the mass-interest subject (cricket, Ramayan, IPL, a film…); a plain list of styles got 35.6K vs 138K for the same reel with football');
+  s.proof ? ok(`outside proof: ${s.proof}`) : warn('no "proof" in script.json: the peer reel (link + views + age) that shows this subject or format is working right now');
+} else {
+  /\?/.test(tail) || /comment/i.test(tail) ? ok("ends with a comment question") : warn("no comment question in the last lines (e.g. 'Tum kaunsa use karte ho? Comment karo.')");
+}
 /\bpart\s*\d/i.test(s.caption) ? warn("mentions 'Part N'; keep the series in the post caption only") : ok("no 'Part N' in the voice-over");
 s.hint ? ok("hint set (brand names for transcription)") : warn("hint is empty; list the brand names so transcription spells them right");
 

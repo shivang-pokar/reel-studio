@@ -8,7 +8,8 @@ const W = A.width, H = A.height;
 const { x: cx, y: cy } = A.mouth;
 const k = A.mouth.width / 268; // the shapes below were drawn for a 268 px wide mouth
 
-export const Avatar: React.FC<{ loudness: number[]; width: number; still?: boolean }> = ({ loudness, width, still }) => {
+// `src`: a pose image (public/avatar-poses/<pose>.png) on the same canvas with the head in the same place.
+export const Avatar: React.FC<{ loudness: number[]; width: number; still?: boolean; src?: string }> = ({ loudness, width, still, src }) => {
   const frame = useCurrentFrame();
   const l = still ? 0 : loudness[frame] ?? 0;
   const open = Math.pow(l, 0.8) * 62 * k;
@@ -21,7 +22,7 @@ export const Avatar: React.FC<{ loudness: number[]; width: number; still?: boole
 
   return (
     <div style={{ width, height: (width * H) / W, transform: `translateY(${bob}px) rotate(${tilt}deg)`, transformOrigin: "50% 100%", position: "relative" }}>
-      <Img src={staticFile(A.file)} style={{ width: "100%", height: "100%" }} />
+      <Img src={staticFile(src ?? A.file)} style={{ width: "100%", height: "100%" }} />
       <svg viewBox={`0 0 ${W} ${H}`} style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}>
         <ellipse cx={cx} cy={cy} rx={150 * k} ry={30 * k} fill={A.skin} />
         {open < 4 * k ? (
